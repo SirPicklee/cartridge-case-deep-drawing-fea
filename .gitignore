@@ -13,3 +13,6 @@ fea/.deep_drawing_files.backup/
 # superseded first attempt of the R3 geometry (now in fea/rp3/)
 fea/cupping_2d_rp3*.prt
 fea/cupping_2d_rp3*.stp
+
+# scratch output of plot_process_chain.py
+results/_tmp/
