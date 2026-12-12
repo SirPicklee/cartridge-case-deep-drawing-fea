@@ -35,3 +35,26 @@ Units: mm. Model: 2D axisymmetric, Y = symmetry axis.
 Cup after the 1st draw (R3): OD 17.5, height ≈ 12.5. The hand estimate of 7.6 mm
 assumed a flat base of die diameter; the real base has punch diameter and thins by
 ~20 %, so more metal goes into the wall.
+
+## 2nd draw (redraw + ironing) – annealed cup from the 1st draw (R3)
+
+| Trial | Die bore | Punch (nose) | Wall clearance | μ punch / die | Result |
+|---|---|---|---|---|---|
+| 2a | Ø14.5 | Ø9.5 (R3) | 2.5 (~25 % ironing) | 0.1 / 0.1 | fails at 12 mm stroke: elements invert at the punch nose (excessive stretching → tear) |
+| 2b | Ø14.5 | Ø8.5 (R3) | 3.0 (~10 % ironing) | 0.1 / 0.1 | completes: base 2.05, min 1.50 (−55 % vs strip) at punch nose |
+| 2c | Ø14.5 | Ø8.5 (R3) | 3.0 | **0.25 / 0.05** | completes: base 2.41, min **1.88 (−43 %)** → chosen |
+
+Rough punch / lubricated die carries part of the drawing force through friction on the
+punch flank, so the base and punch-nose region thin less (`results/draw2_friction_study.*`).
+
+## 3rd draw – limit found
+
+| Trial | Die bore | Punch (nose) | Clearance | Result |
+|---|---|---|---|---|
+| 3a | Ø12.0 | Ø6.8 (R2) | 2.6 (~13 % ironing) | fails at 45 % stroke (≈ 10 mm) |
+| 3b | Ø12.0 | Ø5.9 (R2) | 3.05 (no ironing) | fails at 41 % stroke; at the last converged step the punch-nose corner is **0.37 mm** (−80 % in this stage, −89 % vs strip) → necking / tear |
+
+Conclusion: with a thinned, unsupported base corner after two draws, a further 17 %
+diameter reduction is not feasible. Real practice keeps the base thick (flat punch face,
+counter-punch / ejector support, smaller reductions, conical die entry); these are the
+next design changes, outside the scope of this study.

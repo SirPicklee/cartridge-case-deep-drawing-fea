@@ -26,7 +26,7 @@ Hp     = 15.0   # punch length
 
 DEFAULTS = dict(t=t, Rb=Rb, Rd=Rd, rd=rd, Hd=Hd, Rd_out=Rd_out, Rp=Rp, rp=rp, Hp=Hp)
 overrides = {}
-for arg in sys.argv[1:]:
+for arg in " ".join(sys.argv[1:]).split():   # NX may pass all arguments as one string
     if "=" in arg:
         k, v = arg.split("=", 1)
         if k in DEFAULTS:

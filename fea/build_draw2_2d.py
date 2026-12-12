@@ -110,11 +110,16 @@ def main():
             return
 
     prt = os.path.join(HERE, "cupping_2d.prt")
-    if os.path.normcase(wp.FullPath) != os.path.normcase(prt):
-        wp.SaveAs(prt)
-    else:
-        wp.Save(NXOpen.BasePart.SaveComponents.TrueValue, NXOpen.BasePart.CloseAfterSave.FalseValue)
-    lw.WriteLine("Part saved as: %s" % prt)
+    try:
+        if os.path.normcase(wp.FullPath) != os.path.normcase(prt):
+            wp.SaveAs(prt)
+        else:
+            wp.Save(NXOpen.BasePart.SaveComponents.TrueValue, NXOpen.BasePart.CloseAfterSave.FalseValue)
+        lw.WriteLine("Part saved as: %s" % prt)
+    except Exception as e:
+        # NX refuses SaveAs onto an existing file; the STEP export below uses the
+        # displayed geometry, so the stage can go on (the journal rebuilds the part).
+        lw.WriteLine("Part NOT saved (%s) - geometry is still correct on screen" % e)
     lw.WriteLine("Die bore D%.1f, punch D%.1f (nose R%g), clearance %.2f mm"
                  % (2 * Rd, 2 * Rp, rp, Rd - Rp))
     lw.WriteLine("Now export: File > Export > STEP (Data to Export: Sheets ON) -> %s"

@@ -3,7 +3,7 @@
 # blank outline has many edges (2nd draw): the old contact scoping keeps only a few.
 # Then, by hand, for both contacts: Advanced > Normal Stiffness = Factor, 0.1;
 # Update Stiffness = Each Iteration (softer contact against force chatter).
-MU = 0.1
+MU = {"DIE": 0.05, "PUNCH": 0.25}   # lubricated die, rough punch (2nd-draw friction study)
 
 model = ExtAPI.DataModel.Project.Model
 bodies = {}
@@ -30,6 +30,6 @@ for tgt in ("DIE", "PUNCH"):
     c.SourceLocation = src
     c.TargetLocation = dst
     c.ContactType = ContactType.Frictional
-    c.FrictionCoefficient = MU
+    c.FrictionCoefficient = MU[tgt]
     c.Name = "BLANK - " + tgt
-    print("BLANK - %s: %d contact edges, %d target edges" % (tgt, n1, n2))
+    print("BLANK - %s: %d contact edges, %d target edges, mu %g" % (tgt, n1, n2, MU[tgt]))
