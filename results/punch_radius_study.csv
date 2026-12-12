@@ -1,0 +1,4 @@
+punch_nose_radius_mm,base_thk_mm,min_thk_mm,min_at_r0_mm,max_thinning_pct,rim_thk_mm
+1.500,2.742,1.839,4.200,-44.280,3.313
+3.000,2.635,2.207,3.400,-33.110,3.304
+5.000,2.284,2.284,0.000,-30.795,3.391
